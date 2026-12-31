@@ -1,0 +1,17 @@
+{
+  "name": "Ton Business",
+  "short_name": "TonBusiness",
+  "description": "Ton Business - Vendre, acheter et discuter facilement",
+  "start_url": "/Tonbusness/",
+  "display": "standalone",
+  "background_color": "#FFD700",
+  "theme_color": "#FFD700",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
