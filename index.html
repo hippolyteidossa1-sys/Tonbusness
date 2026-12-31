@@ -128,6 +128,7 @@ function connecter(){let w=document.getElementById('coWa').value,p=document.getE
 function deconnecter(){localStorage.removeItem('user');document.getElementById('userBox').innerHTML="👤 <b>Invité</b><br><small>Connectez-vous pour vendre</small>";closeMenu();alert("Déconnecté")}
 let saved=JSON.parse(localStorage.getItem('user')||'null');if(saved){document.getElementById('userBox').innerHTML="👤 <b>"+saved.nom+"</b><br><small>"+saved.wa+" • Connecté</small>"}
 afficher();
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});document.getElementById('installBtn').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').style.display='none';}});
 </script>
 </body>
 </html>
