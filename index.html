@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TON BUSINESS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;padding-bottom:80px}
+.header{background:#0B3D2E;color:white;padding:16px 12px;position:sticky;top:0;z-index:10}
+.top{display:flex;align-items:center;gap:10px}
+.menuBtn{border:2px solid white;background:none;color:white;padding:7px 16px;border-radius:20px;font-weight:bold;font-size:15px}
+.header h1{font-size:22px}.header h1 span{color:#FFC107}
+.header p{font-size:13px;margin-top:4px}
+.page{display:none;padding:12px}.page.active{display:block}
+.card{background:white;border-radius:15px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-body{padding:12px}.price{color:#0B3D2E;font-weight:bold;margin:5px 0}
+.btn{background:#FFC107;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px;color:#0B3D2E}
+.btn2{background:#0B3D2E;color:white;border:none;padding:10px 14px;border-radius:20px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;font-size:14px;background:white}
+label{font-weight:bold;font-size:13px;display:block;margin:14px 0 6px}
+textarea{height:80px}
+.photoBox{border:2px dashed #4CAF50;border-radius:12px;padding:22px;text-align:center;background:#F6FBF6;cursor:pointer}
+.photoBox img{width:100%;height:180px;object-fit:cover;border-radius:10px;display:none}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.info{display:flex;gap:6px;font-size:12px;color:#666;background:#EEF7EE;padding:8px;border-radius:8px;margin-top:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0B3D2E;display:flex;justify-content:space-around;padding:6px;z-index:20}
+.nav button{background:none;border:none;color:white;font-size:11px;padding:8px 4px;border-radius:12px}
+.nav button.active{outline:2px solid #FFC107}
+.chip{display:inline-block;background:white;border:1px solid #ddd;padding:7px 12px;border-radius:20px;margin:4px;font-size:13px}
+.chip.active{background:#0B3D2E;color:white}
+.chat{background:white;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.avatar{width:45px;height:45px;background:#0B3D2E;color:#FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+.post,.tip{background:white;padding:14px;border-radius:14px;margin-bottom:12px}
+.tip{border-left:5px solid #FFC107}
+/* MENU LATERAL */
+#overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:30}
+#drawer{position:fixed;top:0;left:-85%;width:85%;max-width:320px;height:100%;background:white;z-index:31;transition:.3s;padding:0;box-shadow:2px 0 10px rgba(0,0,0,.3)}
+#drawer.open{left:0}
+.drawerHead{background:#0B3D2E;color:white;padding:20px}
+.drawerHead h2{font-size:22px}.drawerHead h2 span{color:#FFC107}
+.menuItem{padding:16px 18px;border-bottom:1px solid #eee;font-size:16px;display:flex;gap:10px;align-items:center}
+.menuItem:active{background:#FFF8E1}
+.userBox{padding:14px 18px;background:#FFF8E1;font-size:14px}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:40;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modalBox{background:white;width:100%;max-width:400px;border-radius:16px;padding:20px;max-height:90vh;overflow:auto}
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="closeMenu()"></div>
+<div id="drawer">
+<div class="drawerHead"><h2>TON <span>BUSINESS</span></h2><p style="font-size:13px;margin-top:6px">Vendez à la communauté</p></div>
+<div class="userBox" id="userBox">👤 <b>Invité</b><br><small>Connectez-vous pour vendre</small></div>
+<div class="menuItem" onclick="openModal('inscription')">📝 Inscription</div>
+<div class="menuItem" onclick="openModal('connexion')">🔑 Se connecter</div>
+<div class="menuItem" onclick="closeMenu();show('vitrine',document.querySelectorAll('.nav button')[0])">🏠 Accueil - Vitrine</div>
+<div class="menuItem" onclick="closeMenu();show('publier',document.querySelectorAll('.nav button')[1])">⬆️ Publier une marchandise</div>
+<div class="menuItem" onclick="closeMenu();show('apprendre',document.querySelectorAll('.nav button')[3])">📚 Apprendre à vendre</div>
+<div class="menuItem" onclick="openModal('aide')">❓ Aide</div>
+<div class="menuItem" onclick="openModal('apropos')">ℹ️ À propos</div>
+<div class="menuItem" onclick="deconnecter()" style="color:red">🚪 Se déconnecter</div>
+</div>
+
+<div class="header">
+<div class="top"><button class="menuBtn" onclick="openMenu()">☰ Menu</button><h1>TON <span>BUSINESS</span></h1></div>
+<p>Publiez votre marchandise et vendez à la communauté</p>
+</div>
+
+<div id="vitrine" class="page active">
+<input id="search" oninput="afficher()" placeholder="🔍 Rechercher..." style="margin-bottom:10px"><div id="cats"></div><div id="liste"></div></div>
+
+<div id="publier" class="page">
+<h2 style="color:#0B3D2E">Publier une marchandise</h2>
+<div style="background:white;padding:14px;border-radius:15px;margin-top:10px">
+<div class="photoBox" onclick="document.getElementById('file').click()"><input type="file" id="file" accept="image/*" hidden onchange="previewPhoto(this)"><img id="previewImg"><div id="photoTxt"><div style="font-size:30px">📷+</div><b>Ajouter une photo du produit</b></div></div>
+<label>Nom du produit</label><input id="nom" placeholder="Ex : Robe wax">
+<div class="row"><div><label>Prix en FCFA</label><input id="prix" type="number" placeholder="15000"></div><div><label>Ville</label><select id="ville"><option>Maradi</option><option>Niamey</option><option>Zinder</option><option>Agadez</option><option>Tahoua</option><option>Dosso</option></select></div></div>
+<label>Catégorie</label><select id="cat"><option>Habits</option><option>Téléphones</option><option>Nourriture</option><option>Beauté</option><option>Chaussures</option><option>Autres</option></select>
+<label>Description</label><textarea id="desc" placeholder="État, taille, couleur..."></textarea>
+<label>Numéro WhatsApp</label><input id="wa" placeholder="Ex : 96 00 00 00">
+<div class="info">ⓘ Votre numéro sera visible par les acheteurs.</div>
+<button class="btn" onclick="publier()">⬆️ Publier ma marchandise</button>
+</div></div>
+
+<div id="rencontres" class="page"><h2>Rencontres</h2><div id="rencontresList"></div></div>
+<div id="apprendre" class="page"><h2>Apprendre</h2>
+<div class="tip"><b>💡 Bien vendre</b><br><small>1. Belle photo claire<br>2. Prix juste<br>3. Réponds vite sur WhatsApp</small></div>
+<div class="tip"><b>📸 Bonne photo</b><br><small>Prends la photo dehors, lumière du jour.</small></div>
+<div class="tip"><b>💰 Ton prix</b><br><small>Regarde les autres, mets un peu moins cher au début.</small></div></div>
+<div id="discussions" class="page"><h2>Discussions</h2><div id="chats"></div></div>
+<div id="utilisateurs" class="page"><h2>Utilisateurs</h2><div id="users"></div></div>
+
+<!-- MODALS -->
+<div id="inscription" class="modal"><div class="modalBox"><h2>📝 Inscription</h2><label>Nom complet</label><input id="insNom" placeholder="Ton nom"><label>Numéro WhatsApp</label><input id="insWa" placeholder="96 00 00 00"><label>Ville</label><select id="insVille"><option>Maradi</option><option>Niamey</option><option>Zinder</option></select><label>Mot de passe</label><input id="insPass" type="password" placeholder="****"><button class="btn" onclick="inscrire()">Créer mon compte</button><button class="btn" style="background:#eee" onclick="closeModal()">Fermer</button></div></div>
+<div id="connexion" class="modal"><div class="modalBox"><h2>🔑 Se connecter</h2><label>Numéro WhatsApp</label><input id="coWa" placeholder="96 00 00 00"><label>Mot de passe</label><input id="coPass" type="password" placeholder="****"><button class="btn" onclick="connecter()">Se connecter</button><button class="btn" style="background:#eee" onclick="closeModal()">Fermer</button></div></div>
+<div id="aide" class="modal"><div class="modalBox"><h2>❓ Aide</h2><p style="font-size:14px;line-height:1.6;margin-top:10px"><b>Comment publier ?</b><br>Menu → Publier → Photo + Prix → Publier<br><br><b>Comment acheter ?</b><br>Vitrine → Discuter en privé ou WhatsApp<br><br><b>Problème ?</b><br>Contacte-nous sur WhatsApp : 96 00 00 00</p><button class="btn" onclick="closeModal()">Fermer</button></div></div>
+<div id="apropos" class="modal"><div class="modalBox"><h2>ℹ️ À propos</h2><p style="font-size:14px;line-height:1.6;margin-top:10px"><b>TON BUSINESS</b><br>Application pour vendre à Maradi et partout au Niger.<br><br>Version 3.0<br>Crée à Maradi 🇳🇪</p><button class="btn" onclick="closeModal()">Fermer</button></div></div>
+
+<div class="nav">
+<button class="active" onclick="show('vitrine',this)">Vitrine</button>
+<button onclick="show('publier',this)">Publier</button>
+<button onclick="show('rencontres',this)">Rencontres</button>
+<button onclick="show('apprendre',this)">Apprendre</button>
+<button onclick="show('discussions',this)">Discussions</button>
+<button onclick="show('utilisateurs',this)">Utilisateurs</button>
+</div>
+
+<script>
+let photoData="";
+function previewPhoto(el){let r=new FileReader();r.onload=e=>{photoData=e.target.result;document.getElementById('previewImg').src=photoData;document.getElementById('previewImg').style.display='block';document.getElementById('photoTxt').style.display='none'};r.readAsDataURL(el.files[0])}
+let produits=JSON.parse(localStorage.getItem('produits3')||'[]');
+if(produits.length==0){produits=[{nom:"Chaussures Homme",prix:"7 500",ville:"Maradi",cat:"Chaussures",desc:"Pointures 40 à 45",wa:"96000000",img:"https://picsum.photos/600/300?random=1"},{nom:"Téléphone Android",prix:"45 000",ville:"Niamey",cat:"Téléphones",desc:"Neuf, garantie 6 mois",wa:"97000000",img:"https://picsum.photos/600/300?random=2"},{nom:"Robe Wax",prix:"12 000",ville:"Maradi",cat:"Habits",desc:"Belle robe wax, taille M",wa:"98000000",img:"https://picsum.photos/600/300?random=3"}];}
+let filtre="Tout";
+function afficher(){let q=(document.getElementById('search').value||"").toLowerCase();let cats=["Tout","Habits","Téléphones","Nourriture","Beauté","Chaussures","Autres"];document.getElementById('cats').innerHTML=cats.map(c=>`<span class="chip ${c==filtre?'active':''}" onclick="filtre='${c}';afficher()">${c}</span>`).join('');let html="";produits.filter(p=>(filtre=="Tout"||p.cat==filtre)&&(p.nom.toLowerCase().includes(q))).forEach(p=>{html+=`<div class="card"><img src="${p.img}"><div class="card-body"><h3>${p.nom}</h3><div class="price">${p.prix} FCFA - ${p.ville} • ${p.cat}</div><p style="font-size:13px;color:#666">${p.desc}</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="discuter('${p.nom}')">Discuter en privé</button><button class="btn2" onclick="window.open('https://wa.me/227${p.wa}','_blank')">WhatsApp</button></div></div></div>`});document.getElementById('liste').innerHTML=html||"<p>Aucun produit.</p>";document.getElementById('chats').innerHTML=produits.map(p=>`<div class="chat"><div class="avatar">${p.nom[0]}</div><div><b>Vendeur - ${p.nom}</b><br><small>Bonjour, c'est encore disponible ?</small></div></div>`).join('');document.getElementById('rencontresList').innerHTML=produits.map(p=>`<div class="post"><b>${p.nom} - ${p.ville}</b><br><small>Vendeur à ${p.ville}</small><br><button class="btn2" style="margin-top:8px" onclick="discuter('${p.nom}')">Rencontrer</button></div>`).join('');document.getElementById('users').innerHTML=produits.map(p=>`<div class="chat"><div class="avatar">${p.ville[0]}</div><div><b>Vendeur ${p.ville}</b><br><small>${p.cat} • WhatsApp : ${p.wa}</small></div></div>`).join('')}
+function publier(){let p={nom:document.getElementById('nom').value,prix:document.getElementById('prix').value,ville:document.getElementById('ville').value,cat:document.getElementById('cat').value,desc:document.getElementById('desc').value,wa:document.getElementById('wa').value,img:photoData||"https://picsum.photos/600/300?random=9"};if(!p.nom||!p.prix){alert("Mets nom et prix");return}produits.unshift(p);localStorage.setItem('produits3',JSON.stringify(produits));afficher();show('vitrine',document.querySelectorAll('.nav button')[0]);alert("Publié !")}
+function discuter(n){alert("Discussion avec : "+n);show('discussions',document.querySelectorAll('.nav button')[4])}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').style.display='block'}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').style.display='none'}
+function openModal(id){closeMenu();document.getElementById(id).classList.add('open')}
+function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+function inscrire(){let n=document.getElementById('insNom').value,w=document.getElementById('insWa').value,p=document.getElementById('insPass').value;if(!n||!w||!p){alert("Remplis tout");return}localStorage.setItem('user',JSON.stringify({nom:n,wa:w,pass:p}));document.getElementById('userBox').innerHTML="👤 <b>"+n+"</b><br><small>"+w+" • Connecté</small>";closeModal();alert("Bienvenue "+n+" ! Ton compte est créé.")}
+function connecter(){let w=document.getElementById('coWa').value,p=document.getElementById('coPass').value;let u=JSON.parse(localStorage.getItem('user')||'null');if(u&&u.wa==w&&u.pass==p){document.getElementById('userBox').innerHTML="👤 <b>"+u.nom+"</b><br><small>"+w+" • Connecté</small>";closeModal();alert("Bon retour "+u.nom)}else{alert("Numéro ou mot de passe incorrect. Inscris-toi d'abord.")}}
+function deconnecter(){localStorage.removeItem('user');document.getElementById('userBox').innerHTML="👤 <b>Invité</b><br><small>Connectez-vous pour vendre</small>";closeMenu();alert("Déconnecté")}
+let saved=JSON.parse(localStorage.getItem('user')||'null');if(saved){document.getElementById('userBox').innerHTML="👤 <b>"+saved.nom+"</b><br><small>"+saved.wa+" • Connecté</small>"}
+afficher();
+</script>
+</body>
+</html>
