@@ -131,5 +131,23 @@ let saved=JSON.parse(localStorage.getItem('user')||'null');if(saved){document.ge
 afficher();
 let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});document.getElementById('installBtn').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').style.display='none';}});
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAr8XjgDE4IYDQzkNyGS-XabufbmckkWzc",
+    authDomain: "tonbisness.firebaseapp.com",
+    projectId: "tonbisness",
+    storageBucket: "tonbisness.firebasestorage.app",
+    messagingSenderId: "35051085651",
+    appId: "1:35051085651:web:25cbd1c07153060680cba6",
+    measurementId: "G-L3M9LXMGSR"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  console.log("Firebase connecté !", app);
+</script>
 </body>
 </html>
