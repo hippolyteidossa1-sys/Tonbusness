@@ -149,5 +149,10 @@ let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.prev
   const analytics = getAnalytics(app);
   console.log("Firebase connecté !", app);
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>
